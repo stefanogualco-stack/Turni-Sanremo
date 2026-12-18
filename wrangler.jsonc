@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "turni-anestesisti",
+  "main": "src/index.js",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "TURNI", "class_name": "Turni" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Turni"] }]
+}

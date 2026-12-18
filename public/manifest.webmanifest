@@ -1,0 +1,16 @@
+{
+  "name": "Turni anestesisti",
+  "short_name": "Turni",
+  "description": "Turni di rianimazione e sala operatoria con copertura, assegnazioni e PDF mensile",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "lang": "it",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
