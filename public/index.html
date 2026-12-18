@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Turni anestesisti</title>
-<meta name="theme-color" content="#2563eb"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon-192.png"><script src="/sync.js"></script>
+<meta name="theme-color" content="#2563eb"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon-192.png">
 <style>
 :root{--bg:#fff;--fg:#1f2328;--mut:#6b7280;--line:#d0d5dd;--hd:#f2f4f7;--sun:#fff3a8;--ok:#8fd99b;--ko:#ff7c80;--ex:#ffc266;--ink:#111;--sel:#dbeafe;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d21;--fg:#e8eaed;--mut:#9aa0a6;--line:#3c4048;--hd:#262a30;--sun:#4a4420;--ok:#2f7d45;--ko:#b3414a;--ex:#a8741f;--ink:#fff;--sel:#243b63}}
@@ -34,9 +34,8 @@ tr.gs>td{border-top:2px solid var(--fg)}
 tr.sep>td{height:4px;padding:0;font-size:0;line-height:0;border:0;background:var(--fg)!important}
 .ty{font-size:10px;opacity:.85}
 td.c.fe{background:#93c5fd!important;color:#111;font-weight:700}
-td.c.fm{background:#f9a8d4!important;color:#111;font-weight:700}
-td.c.fc{background:#c4b5fd!important;color:#111;font-weight:700}
-#pop{flex-wrap:wrap;max-width:min(94vw,380px)}
+td.c.ma{background:#f9a8b8!important;color:#111;font-weight:700}
+td.c.co{background:#fdba74!important;color:#111;font-weight:700}
 td.a.opt{cursor:pointer;color:var(--mut);font-size:15px}
 td.a.opt:hover{background:var(--sel)}
 .dr select{font:inherit;padding:8px 4px;max-width:128px;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px}
@@ -47,7 +46,7 @@ td.a.opt:hover{background:var(--sel)}
 #dp h2{font-size:14px;margin:0 0 6px}
 .dr{display:flex;gap:6px;margin:5px 0}
 .dr input{flex:1;min-width:0;font:inherit;padding:8px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px}
-#dp button,#bd,#bp{font:inherit;border:1px solid var(--line);background:var(--hd);color:var(--fg);border-radius:8px;padding:8px 12px}
+#dp button,#bd,#bp,#bx,#bi{font:inherit;border:1px solid var(--line);background:var(--hd);color:var(--fg);border-radius:8px;padding:8px 12px}
 .ok{background:var(--ok)!important;color:var(--ink)}.ko{background:var(--ko)!important;color:var(--ink)}.ex{background:var(--ex)!important;color:var(--ink)}
 th[data-d]{cursor:pointer}
 #pop{position:fixed;z-index:20;display:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 4px 16px rgba(0,0,0,.25);gap:6px}
@@ -63,11 +62,11 @@ th[data-d]{cursor:pointer}
 <header>
  <div id="mh"></div>
  <h1>Turni anestesisti</h1>
- <input type="month" id="mo"> <button id="bd">Medici</button> <button id="bp">Scarica PDF</button>
+ <input type="month" id="mo"> <button id="bd">Medici</button> <button id="bp">Scarica PDF</button> <button id="bx">Esporta dati</button> <button id="bi">Importa dati</button><input type="file" id="fi" accept=".json" hidden> <span class="mut">Salvataggio e sincronizzazione automatici su tutti i dispositivi; Esporta/Importa dati per copie di sicurezza (JSON).</span>
  <b id="tot"></b>
  <span class="mut" id="st">Caricamento…</span> <span id="sy" class="mut" title="Sincronizzazione automatica con tutti i dispositivi">●</span>
- <div class="leg"><span style="background:var(--ok)">coperto</span><span style="background:var(--ko)">manca</span><span style="background:var(--ex)">in più</span><span class="mut">F = festivo, trattato come domenica</span></div>
- <div class="mut" style="width:100%">Tocca una cella per inserire 1 mattina, 2 pomeriggio, 3 notte. Tocca un giorno in alto per il dettaglio e le unità extra. Sotto i medici assegni le postazioni: tocca una casella e scegli la persona tra chi è in turno. Colonna Turni: mattina = 1, pomeriggio = 1, notte = 2, ferie/malattia/congedo (77/55/66) = 1 nei giorni non festivi. Da tastiera: frecce per muoversi, 1 2 3 per segnare i turni, Canc per svuotare la cella, Invio per scegliere la persona nelle assegnazioni, Esc per uscire. Nelle assegnazioni il + su una postazione opzionale la attiva (si disattiva dal menu della casella). Assenze (solo primario e strutturati): 77 ferie, 55 malattia, 66 congedo: premi due volte lo stesso numero (7, 5, 6) oppure F, M, C, o usa i bottoni nel menu della cella. Valgono 1 turno nei giorni non festivi. Simboli: ★ primario · ● strutturato · ◇ colipro · ▲ gett. Genova · ▼ gett. S. Corona · ■ cooperativa.</div>
+ <div class="leg"><span style="background:var(--ok)">coperto</span><span style="background:var(--ko)">manca</span><span style="background:var(--ex)">in più</span><span style="background:#93c5fd">77 ferie</span><span style="background:#f9a8b8">55 malattia</span><span style="background:#fdba74">66 congedo</span><span class="mut">F = festivo, trattato come domenica</span></div>
+ <div class="mut" style="width:100%">Tocca una cella per inserire 1 mattina, 2 pomeriggio, 3 notte. Tocca un giorno in alto per il dettaglio e le unità extra. Sotto i medici assegni le postazioni: tocca una casella e scegli la persona tra chi è in turno. Colonna Turni: mattina = 1, pomeriggio = 1, notte = 2; malattia (55), congedo (66) e ferie (77) = 1 turno solo se inseriti in giorni non festivi (domeniche e festivi esclusi). Da tastiera: frecce per muoversi, 1 2 3 per segnare i turni, Canc per svuotare la cella, Invio per scegliere la persona nelle assegnazioni, Esc per uscire. Nelle assegnazioni il + su una postazione opzionale la attiva (si disattiva dal menu della casella). Solo primario e strutturati: 55 malattia (premi 5 due volte oppure M), 66 congedo (6 due volte oppure C), 77 ferie (7 due volte oppure F), o usa i bottoni nel menu della cella. Simboli: ★ primario · ● strutturato · ◇ colipro · ▲ gett. Genova · ▼ gett. S. Corona · ■ cooperativa.</div>
 </header>
 <div id="wrap"><table id="t"></table></div>
 <div id="pop"></div>
@@ -75,10 +74,14 @@ th[data-d]{cursor:pointer}
 <div id="dp"></div>
 <div id="det"></div>
 <script src="/vendor/jspdf.umd.min.js"></script>
+<script src="/sync.js"></script>
+<script>
+window.exportAll=async()=>{const c=await (await claude.use("db")).collection("turni").get(),m={};c.docs.forEach(d=>{m[d.id]=d.data()});const d=await claude.use("downloads");await d.save({filename:"Turni_backup_"+new Date().toISOString().slice(0,10)+".json",data:JSON.stringify({version:1,months:m})})};
+</script>
 <script>
 const DEF=["PIROZZOLO","BERNARDI","CASCIONE","COLLOCA","JARZABEK","MARE","PARIGI","CORSA","FRAGOMENI","GUALCO","LIARDO","PREVOSTO","RUSSO","RONCO","SASSI","GENOA 1","GENOA 2","S.CORONA","COOPERATIVA 1","COOPERATIVA 2"];
 const DN=["lun","mar","mer","gio","ven","sab","dom"],SL={M:"Mattina",P:"Pomeriggio",N:"Notte"},SD={M:"1",P:"2",N:"3"};
-let S={cells:{},extra:{},sala:{},antal:{},gio:{},asg:{},somp:{},doctors:DEF.slice()},month=new Date().toISOString().slice(0,7),db=null,unsub=null,timer=null,dirty=false,sel=null,openDay=null;
+let S={cells:{},extra:{},sala:{},antal:{},gio:{},asg:{},somp:{},doctors:DEF.slice()},month=(d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"))(new Date()),db=null,unsub=null,timer=null,dirty=false,sel=null,openDay=null;
 const $=id=>document.getElementById(id);
 const sum=a=>a.reduce((s,x)=>s+x[1],0);
 const INI=["PR","BR","CC","CL","JR","MA","PG","CO","FR","GU","LI","PV","RU","RC","SS","GE","GE","SC","CP","CP"];
@@ -88,13 +91,11 @@ const TIPI=[["pri","PRIMARIO","Primario","★"],["str","STRUTTURATI","Strutturat
 function defTipo(n){n=n.toUpperCase();if(n=="PIROZZOLO")return"pri";if(["COLLOCA","BERNARDI","PARIGI","CASCIONE","JARZABEK","GUALCO","FRAGOMENI"].includes(n))return"str";if(n.indexOf("GENOA")==0)return"gen";if(n.indexOf("S.CORONA")==0||n.indexOf("SANTA CORONA")==0)return"sco";if(n.indexOf("COOP")==0)return"coo";return"lib"}
 function ensureTipo(){if(!S.tipo||S.tipo.length!=S.doctors.length)S.tipo=S.doctors.map((n,i)=>(S.tipo&&S.tipo[i])||defTipo(n))}
 function order(){ensureTipo();const r=t=>TIPI.findIndex(x=>x[0]==t);return S.doctors.map((n,i)=>i).sort((a,b)=>r(S.tipo[a])-r(S.tipo[b])||S.doctors[a].localeCompare(S.doctors[b],"it")||a-b)}
-const ASS={"77":["Ferie","fe"],"55":["Malattia","fm"],"66":["Congedo","fc"]};
-function festD(d){const[y,m]=month.split("-").map(Number);return(new Date(y,m-1,d).getDay()+6)%7>5||hol(y,m,d)}
-function cnt(i,nd){let t=0;for(let d=1;d<=nd;d++){const v=S.cells[i+"_"+d]||"";if(ASS[v]){if(!festD(d))t+=1;continue}for(const c of v)t+=c=="3"?2:1}return t}
-function fer(i,nd){const o={};for(let d=1;d<=nd;d++){const v=S.cells[i+"_"+d];if(ASS[v])o[v]=(o[v]||0)+1}return o}
-function ferTip(i,nd){const o=fer(i,nd);return Object.keys(o).map(k=>ASS[k][0]+": "+o[k]+" gg").join(" \u00b7 ")}
+function cnt(i,nd){let t=0;const[y,m]=month.split("-").map(Number);for(let d=1;d<=nd;d++){const v=S.cells[i+"_"+d]||"";if(v=="55"||v=="66"||v=="77"){const dow=(new Date(y,m-1,d).getDay()+6)%7;if(dow<6&&!hol(y,m,d))t+=1;continue}for(const c of v)t+=c=="3"?2:1}return t}
+function absCnt(i,nd){const c={55:0,66:0,77:0};for(let d=1;d<=nd;d++){const v=S.cells[i+"_"+d]||"";if(c[v]!==undefined)c[v]++}return c}
+function absTitle(i,nd){const a=absCnt(i,nd),p=[];if(a[55])p.push("Malattia: "+a[55]+" gg");if(a[66])p.push("Congedo: "+a[66]+" gg");if(a[77])p.push("Ferie: "+a[77]+" gg");return p.length?` title="${esc(p.join(" · "))}"`:""}
 const isF=i=>{ensureTipo();return S.tipo[i]=="pri"||S.tipo[i]=="str"};
-function ferie(r,d,code){code=code||"77";if(!isF(r)){setStatus("Ferie (77), malattia (55) e congedo (66) valgono solo per primario e strutturati");return}const key=r+"_"+d;if(S.cells[key]==code)delete S.cells[key];else S.cells[key]=code;save();render();pop()}
+function setCode(r,d,code){if(!isF(r)){setStatus("55 (malattia), 66 (congedo) e 77 (ferie) valgono solo per primario e strutturati");return}const key=r+"_"+d;if(S.cells[key]==code)delete S.cells[key];else S.cells[key]=code;save();render();pop()}
 const tipoOpts=sel=>TIPI.map(t=>`<option value="${t[0]}"${t[0]==sel?" selected":""}>${t[3]} ${t[2]}</option>`).join("");
 function ensureIni(){if(!S.ini||S.ini.length!=S.doctors.length)S.ini=S.doctors.map((n,i)=>(S.ini&&S.ini[i])||INI[i]||n.slice(0,2).toUpperCase())}
 function rm(i){const n={};for(const k in S.cells){const[r,d]=k.split("_").map(Number);if(r==i)continue;n[(r>i?r-1:r)+"_"+d]=S.cells[k]}S.cells=n;
@@ -119,7 +120,7 @@ function dclick(t){const b=t.closest("button");if(!b)return;
  if(b.dataset.dclose!==undefined){$("dp").style.display="none";return}
  if(b.dataset.add!==undefined){const n=($("nn").value||"").trim().toUpperCase();if(!n)return;let s=($("ni").value||"").trim().toUpperCase();if(!s)s=n.slice(0,2);ensureIni();ensureTipo();S.doctors.push(n);S.ini.push(s);const tp=$("nt").value||defTipo(n);S.tipo.push(tp);propaga({t:"add",n:n,s:s,tp:tp});save();render();dpanel();return}
  if(b.dataset.rm!==undefined){if(!b.dataset.c){b.dataset.c="1";b.textContent="Conferma?";return}ensureIni();const nm=S.doctors[+b.dataset.rm];rm(+b.dataset.rm);propaga({t:"rm",n:nm});save();render();dpanel()}}
-let asel=null,kbm=false,acur=null,k7=0,k7c="";
+let asel=null,kbm=false,acur=null,kAbs=0,kAbsCode=null;
 const SLOTS=[{sec:"MATTINA"},{id:"m1",l:"RIANIMAZIONE",k:"M"},{id:"m2",l:"2 RIAN",k:"M"},{id:"so0",l:"S.O ORT",k:"M"},{id:"so1",l:"S.O.1",k:"M"},{id:"so2",l:"S.O.2",k:"M"},{id:"ga",l:"GASTRO",k:"M"},{id:"pi",l:"PICC TEAM",k:"M"},{id:"um",l:"URG SANREMO",k:"M"},{id:"am",l:"AMBULATORIO",k:"M"},
 {sec:"POMERIGGIO"},{id:"p1",l:"POM.RIA.",k:"P"},{id:"p2",l:"POM. RIA 2",k:"P"},{id:"sp1",l:"S.O. POM. 1",k:"P"},{id:"sp2",l:"S.O. POM. 2",k:"P"},{id:"an",l:"AMB. ANT",k:"P"},{id:"up",l:"URG SANREMO",k:"P"},
 {sec:"NOTTE"},{id:"n1",l:"NOTTE RIA",k:"N"},{id:"nu",l:"NOTTE URG",k:"N"}];
@@ -185,8 +186,8 @@ function render(){
   for(let d=1;d<=nd;d++){const o=I[d];h+=`<th class="r${r} ${cl(o.sal[k])}" data-d="${d}">${o.ins[k]}/${o.ric[k]}</th>`}h+="</tr>"});
  h+="</thead><tbody>";
  let lastT=null;order().forEach(i=>{const n=S.doctors[i],tp=S.tipo[i],T=TIPI.find(x=>x[0]==tp),first=lastT!==null&&tp!=lastT;lastT=tp;
-  h+=`<tr${first?' class="gs"':""}><td class="n"><span class="ty" title="${T[2]}">${T[3]}</span> ${esc(n)}</td><td class="n2"${ferTip(i,nd)?` title="${ferTip(i,nd)}"`:""}>${cnt(i,nd)}</td>`;
-  for(let d=1;d<=nd;d++){const v=S.cells[i+"_"+d]||"";h+=`<td class="c${I[d].rd>5?" sun":""}${sel&&sel[0]==i&&sel[1]==d?" sel":""}${ASS[v]?" "+ASS[v][1]:""}" data-r="${i}" data-d="${d}">${ASS[v]?v:[...v].join("·")}</td>`}h+="</tr>"});
+  h+=`<tr${first?' class="gs"':""}><td class="n"><span class="ty" title="${T[2]}">${T[3]}</span> ${esc(n)}</td><td class="n2"${absTitle(i,nd)}>${cnt(i,nd)}</td>`;
+  for(let d=1;d<=nd;d++){const v=S.cells[i+"_"+d]||"",ab={55:"ma",66:"co",77:"fe"}[v];h+=`<td class="c${I[d].rd>5?" sun":""}${sel&&sel[0]==i&&sel[1]==d?" sel":""}${ab?" "+ab:""}" data-r="${i}" data-d="${d}">${ab?v:[...v].join("·")}</td>`}h+="</tr>"});
  SLOTS.forEach(s=>{if(s.sec){h+=`<tr class="sep"><td class="n"></td><td class="n2"></td>${'<td></td>'.repeat(nd)}</tr>`;return}
   h+=`<tr><td class="n">${s.l}</td><td class="n2"></td>`;
   for(let d=1;d<=nd;d++){const on=act(s.id,I[d],d),v=S.asg[akey(d,s.id)],bad=v!==undefined&&(!has(v,d,s.k)||!on);
@@ -198,11 +199,11 @@ function setStatus(t){$("st").textContent=t}
 function save(){ensureIni();ensureTipo();dirty=true;setStatus("Salvataggio…");clearTimeout(timer);
  timer=setTimeout(async()=>{if(!db){setStatus("Solo su questo dispositivo (non salvato)");return}
   try{await db.doc("turni/"+month).set({cells:S.cells,extra:S.extra,sala:S.sala,antal:S.antal,asg:S.asg,somp:S.somp,gio:S.gio,doctors:S.doctors,ini:S.ini,tipo:S.tipo});dirty=false;setStatus("Salvato")}catch(e){setStatus("Errore di salvataggio")}},500)}
-function toggle(r,d,k){const key=r+"_"+d;let v=new Set([...(ASS[S.cells[key]]?"":(S.cells[key]||""))]);v.has(k)?v.delete(k):v.add(k);
+function toggle(r,d,k){const key=r+"_"+d,cur=S.cells[key]||"";let v=new Set(/^(55|66|77)$/.test(cur)?[]:[...cur]);v.has(k)?v.delete(k):v.add(k);
  const s=[...v].sort().join("");s?S.cells[key]=s:delete S.cells[key];save();render();pop()}
 function pop(){const p=$("pop");if(!sel||kbm){p.style.display="none";return}
  const v=S.cells[sel[0]+"_"+sel[1]]||"";
- p.innerHTML=["1","2","3"].map(k=>`<button class="${v.includes(k)?"on":""}" data-k="${k}">${k}</button>`).join("")+`${isF(sel[0])?[["77","ferie"],["55","malattia"],["66","congedo"]].map(a=>`<button class="${v==a[0]?"on":""}" data-k="${a[0]}">${a[0]} ${a[1]}</button>`).join(""):""}<button data-k="x">Svuota</button>`;
+ p.innerHTML=["1","2","3"].map(k=>`<button class="${v.includes(k)?"on":""}" data-k="${k}">${k}</button>`).join("")+`${isF(sel[0])?["55","66","77"].map(c=>`<button class="${v==c?"on":""}" data-k="${c}">${c} ${c=="55"?"malattia":c=="66"?"congedo":"ferie"}</button>`).join(""):""}<button data-k="x">Svuota</button>`;
  p.style.display="flex";
  const el=document.querySelector("td.sel");if(el){const b=el.getBoundingClientRect();
   p.style.left=Math.max(4,Math.min(b.left,innerWidth-p.offsetWidth-4))+"px";
@@ -221,8 +222,10 @@ function detail(d){openDay=d;const o=info(d),[y,m]=month.split("-").map(Number),
 document.addEventListener("click",e=>{const t=e.target;
  if(t.id=="bd"){asel=null;sel=null;openDay=null;$("det").style.display="none";plist();pop();render();dpanel();return}
  if(t.id=="bp"){pdf();return}
+ if(t.id=="bx"){exportAll();return}
+ if(t.id=="bi"){$("fi").click();return}
  if(t.closest("#dp")){dclick(t);return}
- if(t.closest("#pop")){const k=t.dataset.k;if(!k||!sel)return;if(k=="x"){delete S.cells[sel[0]+"_"+sel[1]];save();render();pop()}else if(ASS[k])ferie(sel[0],sel[1],k);else toggle(sel[0],sel[1],k);return}
+ if(t.closest("#pop")){const k=t.dataset.k;if(!k||!sel)return;if(k=="x"){delete S.cells[sel[0]+"_"+sel[1]];save();render();pop()}else if(k=="55"||k=="66"||k=="77")setCode(sel[0],sel[1],k);else toggle(sel[0],sel[1],k);return}
  if(t.closest("#det")){if(t.dataset.close!==undefined){openDay=null;$("det").style.display="none"}
   else if(t.dataset.gio){const d=openDay;S.gio=S.gio||{};if(S.gio[d])delete S.gio[d];else S.gio[d]=1;save();render()}
   else if(t.dataset.som){const d=openDay,n=Math.max(0,Math.min(2,((S.somp&&S.somp[d])||0)+Number(t.dataset.som)));S.somp=S.somp||{};if(n)S.somp[d]=n;else delete S.somp[d];save();render()}
@@ -283,8 +286,10 @@ document.addEventListener("keydown",e=>{const tg=e.target,k=e.key;
  if(tg&&/^(INPUT|SELECT|TEXTAREA)$/.test(tg.tagName))return;
  if(e.ctrlKey||e.metaKey||e.altKey||$("dp").style.display=="block")return;
  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(k)){e.preventDefault();kmove(k);return}
- if(sel&&"fFmMcC".includes(k)&&k.length==1){e.preventDefault();kbm=true;ferie(sel[0],sel[1],{f:"77",m:"55",c:"66"}[k.toLowerCase()]);return}
- if(sel&&(k=="7"||k=="5"||k=="6")){e.preventDefault();kbm=true;if(!isF(sel[0])){setStatus("Ferie (77), malattia (55) e congedo (66) valgono solo per primario e strutturati");return}const n=Date.now(),code=k+k;if(k7c==k&&n-k7<1500){k7=0;k7c="";ferie(sel[0],sel[1],code)}else{k7=n;k7c=k;setStatus(ASS[code][0]+": premi ancora "+k+" (oppure "+{7:"F",5:"M",6:"C"}[k]+")")}return}
+ if(sel&&(k=="f"||k=="F")){e.preventDefault();kbm=true;setCode(sel[0],sel[1],"77");return}
+ if(sel&&(k=="m"||k=="M")){e.preventDefault();kbm=true;setCode(sel[0],sel[1],"55");return}
+ if(sel&&(k=="c"||k=="C")){e.preventDefault();kbm=true;setCode(sel[0],sel[1],"66");return}
+ if(sel&&(k=="5"||k=="6"||k=="7")){e.preventDefault();kbm=true;if(!isF(sel[0])){setStatus("55 (malattia), 66 (congedo) e 77 (ferie) valgono solo per primario e strutturati");return}const code=k=="5"?"55":k=="6"?"66":"77",n=Date.now();if(n-kAbs<1500&&kAbsCode==code){kAbs=0;setCode(sel[0],sel[1],code)}else{kAbs=n;kAbsCode=code;setStatus("Premi ancora "+k+" (oppure "+(code=="55"?"M":code=="66"?"C":"F")+")")}return}
  if(sel&&(k=="1"||k=="2"||k=="3")){e.preventDefault();kbm=true;toggle(sel[0],sel[1],k);return}
  if(sel&&(k=="Delete"||k=="Backspace"||k=="0")){e.preventDefault();kbm=true;delete S.cells[sel[0]+"_"+sel[1]];save();render();pop();return}
  if(acur&&(k=="Delete"||k=="Backspace")){e.preventDefault();delete S.asg[akey(acur[1],acur[0])];save();render();return}
@@ -296,8 +301,11 @@ function sub(){if(unsub)unsub();unsub=null;S={cells:{},extra:{},sala:{},antal:{}
  unsub=db.doc("turni/"+month).onSnapshot(s=>{if(dirty)return;
   if(s.exists){const d=s.data();S.cells=d.cells||{};S.extra=d.extra||{};S.sala=d.sala||{};S.antal=d.antal||{};S.asg=d.asg||{};S.somp=d.somp||{};S.gio=d.gio||{};S.doctors=d.doctors||DEF.slice();S.ini=d.ini||null;S.tipo=d.tipo||null;ensureIni();ensureTipo()}else prevDocs()
   setStatus("Salvato");render()},()=>setStatus("Errore di caricamento"))}
-$("mo").addEventListener("change",e=>{if(e.target.value){month=e.target.value;dirty=false;sub()}});
-$("mo").value=month;render();
+$("fi").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text()),mm=j.months||{},ks=Object.keys(mm);if(!ks.length)throw 0;const d=await claude.use("db");for(const k of ks){if(!/^\d{4}-\d{2}$/.test(k))continue;await d.doc("turni/"+k).set(mm[k])}dirty=false;sub();setStatus("Dati importati")}catch(x){setStatus("File non valido")}e.target.value=""});
+$("mo").addEventListener("change",e=>{if(e.target.value){month=e.target.value;try{localStorage.setItem("turni_ultimo_mese",month)}catch(x){}dirty=false;sub()}});
+try{const lm=localStorage.getItem("turni_ultimo_mese");if(lm&&/^\d{4}-\d{2}$/.test(lm))month=lm}catch(x){}
+render();
+$("mo").value=month;
 window.addEventListener("sync-state",e=>{const d=e.detail,y=$("sy");y.style.color=d.online?(d.pending?"#d97706":"#16a34a"):"#dc2626";y.textContent=d.online?(d.pending?"● sincronizzo…":"● sincronizzato"):"● offline"+(d.pending?" ("+d.pending+" da inviare)":"")});if(window.__sync)dispatchEvent(new CustomEvent("sync-state",{detail:window.__sync}));
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 (async()=>{try{db=await claude.use("db")}catch(e){db=null}sub()})();

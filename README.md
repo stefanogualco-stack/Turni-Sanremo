@@ -27,5 +27,8 @@ Se in futuro vuoi limitare l'accesso senza password da gestire nell'app, Cloudfl
 
 ## Struttura
 - `src/index.js` – Worker + Durable Object (WebSocket)
-- `public/index.html` – l'app; `public/sync.js` – sincronizzazione; `public/sw.js` – uso offline
+- `public/index.html` – l’app (identica alla versione offline, con Esporta/Importa dati JSON compatibili); `public/sync.js` – sincronizzazione; `public/sw.js` – uso offline
 - `wrangler.jsonc` – configurazione; `seed.json` – dati iniziali
+
+## Esporta / Importa dati
+I pulsanti "Esporta dati" e "Importa dati" funzionano come nella versione offline (file JSON `{version:1, months:{...}}`). Un file esportato dalla versione offline si può importare qui: i mesi vengono scritti sul server e compaiono subito su tutti i dispositivi.
