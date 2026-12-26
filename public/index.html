@@ -252,24 +252,31 @@ async function pdf(){
  let dl=null;try{dl=await claude.use("downloads")}catch(e){}
  if(!dl){setStatus("Download non disponibile in questa vista");return}
  const[y,m]=month.split("-").map(Number),nd=new Date(y,m,0).getDate(),I=[];for(let d=1;d<=nd;d++)I[d]=info(d);
- const doc=new J({orientation:"landscape",unit:"mm",format:"a4"}),mx=8,lw=30,cw=(297-2*mx-lw)/nd,rh=6.6;
- doc.setDrawColor(110);doc.setLineWidth(0.15);doc.setTextColor(0);
- doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("TURNI RIANIMAZIONE "+MESI[m-1].toUpperCase()+" "+y,mx,12);
- {const q=mdata();doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("Monte ore del mese (38 h/sett. su 6 giorni): "+hmm(q.ore)+" = "+q.turni+" turni ("+q.lav+" gg lavorativi x "+hmm(q.hd)+")",297-mx,12,{align:"right"});doc.setFont("helvetica","bold")}
- let yy=16;const YEL=[255,243,168],GR=[205,205,205],HD=[235,235,235];
- const box=(x,w,t,fill,bold,fs,al)=>{if(fill){doc.setFillColor(fill[0],fill[1],fill[2]);doc.rect(x,yy,w,rh,"FD")}else doc.rect(x,yy,w,rh);
-  if(t!==""&&t!=null){doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(fs);if(al=="l")doc.text(String(t),x+1.2,yy+rh/2,{baseline:"middle"});else doc.text(String(t),x+w/2,yy+rh/2,{align:"center",baseline:"middle"})}};
- box(mx,lw,"Giorno",HD,1,8,"l");for(let d=1;d<=nd;d++)box(mx+lw+(d-1)*cw,cw,d,I[d].rd>5?YEL:HD,1,8);yy+=rh;
- box(mx,lw,"",HD);for(let d=1;d<=nd;d++)box(mx+lw+(d-1)*cw,cw,DN[I[d].dow]+(I[d].hf?" F":""),I[d].rd>5?YEL:HD,0,6.5);yy+=rh;
- SLOTS.forEach(s=>{
-  if(s.sec){doc.setFillColor(0,0,0);doc.rect(mx,yy,lw+nd*cw,1.3,"F");yy+=1.3;return}
-  box(mx,lw,s.l,null,1,7.5,"l");
-  for(let d=1;d<=nd;d++){const on=act(s.id,I[d],d),v=S.asg[akey(d,s.id)];box(mx+lw+(d-1)*cw,cw,v!==undefined?ini(v):"",I[d].rd>5?YEL:(on?null:GR),1,8)}
+ const ord=order(),sl=SLOTS,nsec=sl.filter(s=>s.sec).length,nrow=2+ord.length+sl.length-nsec;
+ const mx=6,top=15,PH=210,PW=297,lw=31,iw=7,cw=(PW-2*mx-lw-iw)/nd,secH=1.3,rh=Math.min(6.4,(PH-top-6-nsec*secH)/nrow),fs=Math.max(5.2,Math.min(8,rh*1.75));
+ const doc=new J({orientation:"landscape",unit:"mm",format:"a4"}),W=PW-2*mx;
+ doc.setDrawColor(90);doc.setLineWidth(0.12);doc.setTextColor(0);
+ doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text("TURNI RIANIMAZIONE "+MESI[m-1].toUpperCase()+" "+y,PW/2,top-5,{align:"center"});
+ let yy=top;const YEL=[255,235,59],YL2=[255,243,168],GR=[225,225,225],HD=[235,235,235];
+ const FILL={77:[191,219,254],55:[249,168,184],66:[253,186,116]};
+ const box=(x,w,t,fill,bold,f,al)=>{if(fill){doc.setFillColor(fill[0],fill[1],fill[2]);doc.rect(x,yy,w,rh,"FD")}else doc.rect(x,yy,w,rh);
+  if(t!==""&&t!=null){doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(f);if(al=="l")doc.text(String(t),x+1,yy+rh/2,{baseline:"middle"});else doc.text(String(t),x+w/2,yy+rh/2,{align:"center",baseline:"middle"})}};
+ const X=d=>mx+lw+iw+(d-1)*cw,sun=d=>I[d].rd>5;
+ box(mx,lw+iw,"",HD);for(let d=1;d<=nd;d++)box(X(d),cw,d,sun(d)?YEL:HD,1,fs+0.5);yy+=rh;
+ box(mx,lw+iw,"",HD);for(let d=1;d<=nd;d++)box(X(d),cw,DN[I[d].dow]+(I[d].hf?" F":""),sun(d)?YEL:HD,0,fs-1.2);yy+=rh;
+ const bar=()=>{doc.setFillColor(0,0,0);doc.rect(mx,yy,W,secH,"F");yy+=secH};
+ let lastT=null;
+ ord.forEach(i=>{const tp=S.tipo[i];if(lastT!==null&&tp!=lastT){doc.setFillColor(0,0,0);doc.rect(mx,yy-0.25,W,0.5,"F")}lastT=tp;
+  box(mx,lw,S.doctors[i],null,1,fs,"l");box(mx+lw,iw,S.ini[i],null,0,fs-1.4);
+  for(let d=1;d<=nd;d++){const v=S.cells[i+"_"+d]||"";box(X(d),cw,[...v].join(" "),sun(d)?YL2:(FILL[v]||null),v.length==2&&FILL[v]?1:0,fs)}
   yy+=rh});
- yy+=4;doc.setFont("helvetica","normal");doc.setFontSize(7.5);
- const lines=doc.splitTextToSize("Sigle: "+order().map(i=>ini(i)+" "+S.doctors[i]).join("  ·  "),297-2*mx);
- doc.text(lines,mx,yy);yy+=lines.length*3.4+1;
- doc.text("Giallo = domenica o festivo (F). Grigio = postazione non prevista in quel giorno.",mx,yy);
+ sl.forEach(s=>{
+  if(s.sec){bar();return}
+  box(mx,lw+iw,s.l,null,1,fs,"l");
+  for(let d=1;d<=nd;d++){const on=act(s.id,I[d],d),v=S.asg[akey(d,s.id)];box(X(d),cw,v!==undefined?ini(v):"",sun(d)?YL2:(on?null:GR),1,fs)}
+  yy+=rh});
+ bar();
+ // domeniche e festivi: colonna gialla continua
  try{await dl.save({filename:`Turni_${MESI[m-1]}_${y}.pdf`,data:doc.output("arraybuffer")});setStatus("PDF pronto")}catch(e){setStatus(e&&e.code=="declined"?"Download annullato":"Errore nel download")}}
 function krows(){return[...document.querySelectorAll("#t tbody tr:not(.sep)")]}
 function kvis(el){const w=$("wrap"),r=el.getBoundingClientRect(),b=w.getBoundingClientRect(),L=b.left+165,T=b.top+112;
